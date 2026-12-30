@@ -1,7 +1,7 @@
 name: Resolve Expo SDK 54 packages
 on:
-  push:
-    branches: [fix/align-expo-security]
+  pull_request:
+    branches: [main]
 permissions: {}
 jobs:
   resolve:
