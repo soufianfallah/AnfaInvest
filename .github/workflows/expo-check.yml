@@ -26,8 +26,8 @@ jobs:
               "eject": "expo eject"
             },
             "dependencies": {
-              "@react-navigation/native": "^6.0.6",
-              "@react-navigation/stack": "^6.0.11",
+              "@react-navigation/native": "^7.1.0",
+              "@react-navigation/stack": "^7.1.0",
               "expo": "~54.0.37",
               "expo-av": "~16.0.8",
               "expo-status-bar": "~3.0.9",
@@ -52,7 +52,8 @@ jobs:
               "ua-parser-js": "^1.0.35",
               "fast-uri": "^3.1.7",
               "postcss": "^8.5.23",
-              "tar": "^8.2.1"
+              "tar": "^8.2.1",
+              "image-size": "^2.0.3"
             },
             "packageManager": "yarn@1.22.22",
             "engines": {
@@ -63,7 +64,9 @@ jobs:
           corepack enable
           yarn install --ignore-scripts --non-interactive --registry https://registry.npmjs.org
           node -e 'const s=require("fs").readFileSync("yarn.lock","utf8");for(let i=0;i<s.length;i+=2500)console.log("LOCK_PART "+JSON.stringify(s.slice(i,i+2500)))'
-          grep -n -E 'image-size|imageSize' node_modules/metro/src/Assets.js || true
+          grep -n -E 'image-size|imageSize' node_modules/metro/src/lib/imageSize.js || true
           grep -n 'decode-uri-component' node_modules/query-string/index.js || true
           node -e 'console.log("tar API",typeof require("tar").x,typeof require("tar").c)'
+          node -e 'console.log("image API",typeof require("image-size"),Object.keys(require("image-size")))'
+          npm view decode-uri-component@0.5.1 type exports
           yarn audit --json > audit.json || { status=$?; node -e 'const seen=new Set;for(const line of require("fs").readFileSync("audit.json","utf8").trim().split("\n")){let {type,data}=JSON.parse(line);if(type==="auditAdvisory"){let a=data.advisory;let key=[a.severity,a.module_name,a.patched_versions,a.findings[0].version].join(" ");if(!seen.has(key))console.log("ADVISORY",key,data.resolution.path);seen.add(key)}else if(type==="auditSummary"||type==="error")console.log(type,data)}'; exit "$status"; }
